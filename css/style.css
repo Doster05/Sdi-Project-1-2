@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: #F6EFE7;
+    font-family: 'Crimson Text', serif;
+}
+.Wrappers{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.Header-Areas{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-direction: row;
+    justify-content: center;
+    color: #E09789;
+    padding-bottom: 15px;
+    position: relative;
+    font-family: 'Cinzel', serif;
+}
+.Header-Areas::after{
+    content: '';
+    display: block;
+    width: 100vw;
+    border-top: 2px solid #5C4033;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 2px;
+}
+.Header-Container{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    align-self: stretch;
+    position: relative;
+    padding-bottom: 15px;
+}
+.Header-Container::after{
+    content: '';
+    display: block;
+    width: 100vw;
+    border-top: 2px solid #5C4033;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 2px;
+}
+.Header-Container .Header-Areas{
+    grid-column: 2;
+    padding-bottom: 0;
+}
+.Header-Container .Header-Areas::after{
+    display: none;
+}
+.Nav-Right{
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    padding-right: 20px;
+    border: none;
+    background: none;
+    margin: 0;
+}
+.nav-btn{
+    background-color: #E09789;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 160px;
+    white-space: nowrap;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+}
+.nav-btn:hover{
+    background-color: #d97c55;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.nav-btn:active{
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.Body-Areas{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-direction: row;
+    color: #E09789;
+    margin-top: 80px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.result-badge{
+    display: inline-block;
+    padding: 6px 40px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    font-family: 'Cinzel', serif;
+}
+.result-badge.victory{
+    background-color: #d4edda;
+    color: #2e7d4f;
+    border: 1px solid #2e7d4f;
+}
+.result-badge.defeat{
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #842029;
+}
+.result-badge.draw{
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #856404;
+}
+td{
+    justify-content: center;
+    padding: 5px;
+    color: #5C4033;
+    font-size: 1.1rem;
+}
+.Info-Tables{
+    justify-content: center;
+    padding: 5px;
+    margin: 20px 10px 10px;
+}
+.Containers{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+#Loading-Page-Wrapper,
+#Game-Page-Wrapper,
+#Result-Page-Wrapper{
+    visibility: hidden;
+    display: none;
+    width: 100%;
+}
+#Main-Header,
+#Game-Header,
+#Result-Header{
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+}
+#Menu-Subtitle{
+    color: #8B5E4A;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+#Player-Name-Input{
+    width: 300px;
+    height: 36px;
+    border: 2px solid #5C4033;
+    border-radius: 4px;
+    padding: 0 10px;
+    font-size: 1rem;
+    background-color: #fdf6ee;
+    color: #5C4033;
+    font-family: 'Crimson Text', serif;
+    outline: none;
+}
+#Player-Name-Input:focus{
+    border-color: #E09789;
+    box-shadow: 0 0 0 3px rgba(224,151,137,0.2);
+}
+#Menu-Start-Btn,
+#Play-Again-Btn{
+    width: 300px;
+    height: 42px;
+    background-color: #E09789;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+}
+#Menu-Start-Btn:hover,
+#Play-Again-Btn:hover{
+    background-color: #d97c55;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+#Menu-Start-Btn:active,
+#Play-Again-Btn:active{
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+#Score-Bar{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    padding: 14px 30px;
+    margin-top: 20px;
+    background-color: rgba(92,64,51,0.07);
+    border: 1px solid #5C4033;
+    border-radius: 4px;
+}
+.Score-Block{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.Score-Label{
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: #5C4033;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+.Score-Value{
+    font-size: 1rem;
+    color: #E09789;
+    font-weight: 600;
+}
+#Deck-Count-Block{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #8B5E4A;
+    font-size: 0.95rem;
+}
+#Deck-Count-Value{
+    font-size: 1.4rem;
+    font-family: 'Cinzel', serif;
+    color: #5C4033;
+    font-weight: 700;
+}
+#Cpu-Area,
+#Player-Area{
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+.Hand-Label{
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: #8B5E4A;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 6px;
+}
+#Cpu-Hand-Container,
+#Player-Hand-Container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#Cpu-Hand,
+#Player-Hand{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    min-height: 110px;
+    padding: 10px;
+    border: 2px dashed rgba(92,64,51,0.25);
+    border-radius: 4px;
+    width: 100%;
+    align-items: center;
+}
+.card-img{
+    height: 90px;
+    width: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-img.selectable{
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+.card-img.selectable:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+.card-img.selected{
+    border: 2px solid #E09789;
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(224,151,137,0.4);
+}
+.cpu-card-back{
+    height: 90px;
+    width: 63px;
+    border-radius: 4px;
+    background-color: #5C4033;
+    border: 2px solid #3a2820;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #E09789;
+    font-size: 1.4rem;
+    font-family: 'Cinzel', serif;
+    flex-shrink: 0;
+}
+#Message-Area{
+    margin-top: 16px;
+    padding: 12px 30px;
+    border: 2px solid #5C4033;
+    border-radius: 4px;
+    background-color: rgba(92,64,51,0.05);
+    min-width: 400px;
+    text-align: center;
+}
+#Game-Message{
+    color: #5C4033;
+    font-size: 1.15rem;
+    font-style: italic;
+    font-family: 'Crimson Text', serif;
+}
+#Ask-Controls{
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 4px;
+}
+#Rank-Select{
+    height: 42px;
+    padding: 0 12px;
+    border: 2px solid #5C4033;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: #fdf6ee;
+    color: #5C4033;
+    font-family: 'Crimson Text', serif;
+    outline: none;
+    cursor: pointer;
+    min-width: 180px;
+}
+#Rank-Select:focus{
+    border-color: #E09789;
+    box-shadow: 0 0 0 3px rgba(224,151,137,0.2);
+}
+#Ask-Btn{
+    width: auto;
+    padding: 12px 28px;
+}
+#Ask-Btn:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+.book-row{
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+.book-badge{
+    background-color: #5C4033;
+    color: #F6EFE7;
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+}
+#Result-Container{
+    gap: 16px;
+}
+
+#Rules-Panel{
+    background-color: rgba(92,64,51,0.05);
+    border: 1px solid #5C4033;
+    border-radius: 4px;
+    padding: 24px 28px;
+    max-width: 380px;
+    margin-top: 0;
+}
+.Rules-Heading{
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: #5C4033;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+.Rules-Subheading{
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: #E09789;
+    letter-spacing: 1px;
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+.Rules-Text{
+    color: #5C4033;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.Rules-Text strong{
+    font-weight: 700;
+}
+#Menu-Area{
+    align-items: flex-start;
+    gap: 40px;
+}

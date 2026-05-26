@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Fish</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <div id="Page-Wrapper" class="Wrappers">
+
+        <div id="Menu-Page-Wrapper" class="Wrappers">
+            <div id="Header-Area-Menu" class="Header-Areas">
+                <h1 id="Main-Header">Go Fish</h1>
+            </div>
+            <div id="Menu-Area" class="Body-Areas">
+                <div id="Menu-Container" class="Containers">
+                    <p id="Menu-Subtitle">Classic Card Game</p>
+                    <input id="Player-Name-Input" type="text" placeholder="Enter your name">
+                    <input id="Menu-Start-Btn" type="submit" value="Deal Cards" onclick="StartGame()">
+                </div>
+                <div id="Rules-Panel">
+                    <h2 class="Rules-Heading">How to Play</h2>
+                    <p class="Rules-Text">Go Fish is a classic card game for 2 players. The goal is to collect more <strong>books</strong> than your opponent. A book is a set of all 4 cards of the same rank (for example all four 7s).</p>
+
+                    <h3 class="Rules-Subheading">Setup</h3>
+                    <p class="Rules-Text">Each player is dealt 7 cards from a shuffled 52-card deck. The rest of the cards form the draw pile.</p>
+
+                    <h3 class="Rules-Subheading">Taking a Turn</h3>
+                    <p class="Rules-Text">On your turn, pick a rank from the dropdown that you already have in your hand and ask the CPU for it. You can only ask for ranks you are holding at least one of.</p>
+
+                    <h3 class="Rules-Subheading">Got a Match?</h3>
+                    <p class="Rules-Text">If the CPU has any cards of that rank they must hand them all over and you get to ask again. Keep going as long as you keep getting matches!</p>
+
+                    <h3 class="Rules-Subheading">Go Fish!</h3>
+                    <p class="Rules-Text">If the CPU has none of the rank you asked for they say "Go Fish!" and you draw one card from the deck. If the card you drew happens to be the rank you asked for, lucky you — take another turn! Otherwise it is the CPU's turn.</p>
+
+                    <h3 class="Rules-Subheading">Books</h3>
+                    <p class="Rules-Text">Whenever you collect all 4 cards of the same rank those 4 cards are automatically removed from your hand and counted as a book. Books are shown in the score bar at the top.</p>
+
+                    <h3 class="Rules-Subheading">Winning</h3>
+                    <p class="Rules-Text">The game ends when the draw pile is empty and both players have no cards left, or when all 13 books have been claimed. Whoever has the most books wins. If it is tied the game is a draw.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="Loading-Page-Wrapper" class="Wrappers">
+            <div id="Header-Area-Loading" class="Header-Areas">
+                <h1 id="Loading-Header">Shuffling Deck...</h1>
+            </div>
+        </div>
+
+        <div id="Game-Page-Wrapper" class="Wrappers">
+            <div class="Header-Container">
+                <div id="Header-Area-Game" class="Header-Areas">
+                    <h1 id="Game-Header">Go Fish</h1>
+                </div>
+                <nav class="Nav-Right">
+                    <button class="nav-btn" onclick="ReturnHome()">Home</button>
+                    <button class="nav-btn" id="Reset-Btn" onclick="ResetGame()">Reset</button>
+                </nav>
+            </div>
+
+            <div id="Score-Bar">
+                <div class="Score-Block">
+                    <span class="Score-Label" id="Player-Name-Display">Player</span>
+                    <span class="Score-Value" id="Player-Books-Display">0 books</span>
+                </div>
+                <div id="Deck-Count-Block">
+                    <span id="Deck-Count-Label">Cards in deck:</span>
+                    <span id="Deck-Count-Value">52</span>
+                </div>
+                <div class="Score-Block">
+                    <span class="Score-Label">CPU</span>
+                    <span class="Score-Value" id="Cpu-Books-Display">0 books</span>
+                </div>
+            </div>
+
+            <div id="Cpu-Area">
+                <div id="Cpu-Hand-Container">
+                    <span class="Hand-Label">CPU Hand</span>
+                    <div id="Cpu-Hand"></div>
+                </div>
+            </div>
+
+            <div id="Message-Area">
+                <p id="Game-Message">Your turn — ask for a rank!</p>
+            </div>
+
+            <div id="Player-Area">
+                <div id="Player-Hand-Container">
+                    <span class="Hand-Label" id="Player-Hand-Label">Your Hand</span>
+                    <div id="Player-Hand"></div>
+                </div>
+                <div id="Ask-Controls">
+                    <select id="Rank-Select">
+                        <option value="">Pick a rank...</option>
+                    </select>
+                    <button id="Ask-Btn" class="nav-btn" onclick="PlayerAsk()">Ask CPU</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="Result-Page-Wrapper" class="Wrappers">
+            <div class="Header-Container">
+                <div id="Header-Area-Result" class="Header-Areas">
+                    <h1 id="Result-Header">Game Over</h1>
+                </div>
+                <nav class="Nav-Right">
+                    <button class="nav-btn" onclick="ReturnHome()">Home</button>
+                </nav>
+            </div>
+            <div id="Result-Area" class="Body-Areas">
+                <div id="Result-Container" class="Containers">
+                    <h2 id="Result-Badge" class="result-badge"></h2>
+                    <table class="Info-Tables" id="Final-Score-Table">
+                        <tr>
+                            <td id="Final-Player-Name">Player</td>
+                            <td id="Final-Player-Books">0 books</td>
+                        </tr>
+                        <tr>
+                            <td>CPU</td>
+                            <td id="Final-Cpu-Books">0 books</td>
+                        </tr>
+                    </table>
+                    <input id="Play-Again-Btn" type="submit" value="Play Again" onclick="StartGame()">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
