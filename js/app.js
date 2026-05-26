@@ -69,7 +69,7 @@ async function StartGame() {
         CheckAndRemoveBooks(cpuHand, 'cpu')
         RenderHands()
         PopulateRankSelect()
-        SetMessage("Your turn — ask for a rank!")
+        SetMessage("Your turn ask for a rank!")
         EnableAsk(true)
 
         ShowPage(gamePage)
@@ -198,7 +198,7 @@ async function PlayerAsk() {
             cpuHand.splice(cpuHand.indexOf(card), 1)
             playerHand.push(card)
         })
-        SetMessage(`CPU had ${matches.length} ${RANK_LABELS[rank]}(s)! You got them — ask again!`)
+        SetMessage(`CPU had ${matches.length} ${RANK_LABELS[rank]}(s)! You got them ask again!`)
         CheckAndRemoveBooks(playerHand, 'player')
         RenderHands()
         PopulateRankSelect()
